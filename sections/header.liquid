@@ -467,6 +467,7 @@
 document.addEventListener('DOMContentLoaded', function () {
   var header = document.querySelector('.site-header');
   var banner = document.querySelector('.image-banner-container');
+  var bannerText = document.querySelector('.banner-content');
   var compactHeader = document.querySelector('.compact-header');
   var isHomepage = header.dataset.isHomepage === 'true';
   var lastScrollY = window.scrollY;
@@ -507,10 +508,22 @@ document.addEventListener('DOMContentLoaded', function () {
       header.classList.add('past-banner');
       return;
     }
-    var bannerBottom = banner.getBoundingClientRect().bottom;
-    if (bannerBottom <= 0) {
-      header.classList.add('past-banner');
-    } else {
+    var isPast = header.classList.contains('past-banner');
+
+    if (!isPast) {
+      var bannerBottom = banner.getBoundingClientRect().bottom;
+      if (bannerBottom <= 0) {
+        header.classList.add('past-banner');
+      }
+      return;
+    }
+
+    // Already in the compact/scrolled state. On desktop, when scrolling
+    // back up, keep it showing until the banner's text block reappears,
+    // instead of reverting the instant the banner's bottom edge does.
+    var revertEl = (window.innerWidth >= 750 && bannerText) ? bannerText : banner;
+    var revertBottom = revertEl.getBoundingClientRect().bottom;
+    if (revertBottom > 0) {
       header.classList.remove('past-banner');
       header.classList.remove('header-hidden');
     }
