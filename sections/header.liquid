@@ -113,11 +113,16 @@
     background: transparent;
     color: {{ settings.header-overlay-menu-color }};
     opacity: 1;
-    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s ease, color 0.4s ease;
+    border-bottom: 0 solid transparent;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
   }
   .site-header.past-banner .compact-header {
     background: {{ section.settings.compact-bg }};
     color: {{ section.settings.compact-color }};
+    {% if section.settings.compact-border-enable %}
+    border-bottom-width: {{ section.settings.compact-border-width }}px;
+    border-bottom-color: {{ section.settings.compact-border-color }};
+    {% endif %}
   }
   .site-header.past-banner.header-hidden .compact-header {
     transform: translateY(-100%);
@@ -708,6 +713,29 @@ document.addEventListener('DOMContentLoaded', function () {
       "id": "compact-bg",
       "label": "Background color",
       "default": "#FFFFFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "compact-border-enable",
+      "label": "Show bottom border after scrolling",
+      "info": "Thin line along the bottom of the header once it switches to the scrolled/compact state, on both mobile and desktop.",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "compact-border-color",
+      "label": "Border color",
+      "default": "#E5E5E5"
+    },
+    {
+      "type": "range",
+      "id": "compact-border-width",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 1,
+      "unit": "px",
+      "label": "Border thickness"
     },
     {
       "type": "range",
