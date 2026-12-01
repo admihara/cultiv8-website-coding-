@@ -467,8 +467,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   var header = document.querySelector('.site-header');
   var banner = document.querySelector('.image-banner-container');
-  var bannerText = document.querySelector('.banner-content');
-  var heroHeader = document.querySelector('.hero-header');
   var compactHeader = document.querySelector('.compact-header');
   var isHomepage = header.dataset.isHomepage === 'true';
   var lastScrollY = window.scrollY;
@@ -504,21 +502,13 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('resize', updateBodyOffset);
   window.addEventListener('load', updateBodyOffset);
 
-  function activeHeaderHeight() {
-    if (window.innerWidth >= 750 && heroHeader) {
-      return heroHeader.offsetHeight;
-    }
-    return compactHeader.offsetHeight;
-  }
-
   function updatePastBanner() {
-    var triggerEl = bannerText || banner;
-    if (!triggerEl) {
+    if (!banner) {
       header.classList.add('past-banner');
       return;
     }
-    var triggerTop = triggerEl.getBoundingClientRect().top;
-    if (triggerTop <= activeHeaderHeight()) {
+    var bannerBottom = banner.getBoundingClientRect().bottom;
+    if (bannerBottom <= 0) {
       header.classList.add('past-banner');
     } else {
       header.classList.remove('past-banner');
