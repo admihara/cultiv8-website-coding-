@@ -519,11 +519,21 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Already in the compact/scrolled state. On desktop, when scrolling
-    // back up, keep it showing until the banner's text block reappears,
-    // instead of reverting the instant the banner's bottom edge does.
-    var revertEl = (window.innerWidth >= 750 && bannerText) ? bannerText : banner;
-    var revertBottom = revertEl.getBoundingClientRect().bottom;
-    if (revertBottom > 0) {
+    // back up, keep it showing until the banner's text block has fully
+    // cleared back into view -- not just started to reappear -- so the
+    // transparent hero header never shows up against the still-mostly-
+    // white area around the text.
+    if (window.innerWidth >= 750 && bannerText) {
+      var textTop = bannerText.getBoundingClientRect().top;
+      if (textTop >= 0) {
+        header.classList.remove('past-banner');
+        header.classList.remove('header-hidden');
+      }
+      return;
+    }
+
+    var bannerBottomNow = banner.getBoundingClientRect().bottom;
+    if (bannerBottomNow > 0) {
       header.classList.remove('past-banner');
       header.classList.remove('header-hidden');
     }
